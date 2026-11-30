@@ -1,0 +1,61 @@
+Lambda Sensitivity Analysis Simulation Setting
+
+The sensitivity analysis uses the same algorithm and 
+computational procedures as the main simulation.
+
+1. Simulation environment
+   Setting: G8_D (8x8 grid, 4 agents, 6 tasks)
+   S1: 50 instances with distinct nearby starting locations
+   S2: 50 instances allowing shared starting locations
+
+2. Parameter settings
+   Setting    lambda_1    lambda_2    lambda_risk
+   ------------------------------------------------
+   L_L          1.5         2.5          2
+   L_M          1.5         5            2
+   L_H          1.5        10            2
+
+   M_L          3           2.5          3
+   M_M          3           5            3
+   M_H          3          10            3
+
+   H_L          6           2.5          5.2
+   H_M          6           5            5.2
+   H_H          6          10            5.2
+
+   M_M is the baseline setting used in the main simulations.
+
+3. Other settings
+   H = 2, K = 2
+   nei_range = 4
+   theta_0_true = 0.2, theta_1_true = 0.8
+   Beta priors: (2,4) and (4,2)
+   Random seeds:
+     Full_Lambda.R:  set.seed(2028); outer cluster iseed = 1014; inner cluster iseed = 507
+     StandardMR.R:   set.seed(2028); inner cluster iseed = 507
+     PIBT.R:         set.seed(2028)
+
+4. Parallel computing
+   Proposed method (Full_Lambda.R):  outer 4, inner 4
+   Standard MR (StandardMR.R):       sequential agent decisions, inner 5
+   PIBT (PIBT.R):                    no parallelization
+
+5. Implementation
+   All algorithm functions, belief updates, behavioral
+   predictions, rollout procedures, and cost calculations
+   remain unchanged.
+
+6. Output files (Output/Sensitivity_Lambda/)
+   File                          Generating script
+   G8_{S1,S2}_{a}_{b}.txt        Full_Lambda.R
+   G8_{S1,S2}_{a}_{b}_MR.txt     StandardMR.R
+   G8_{S1,S2}_{a}_{b}_PIBT.txt   PIBT.R
+   a = lambda_1 level (L, M, H); b = lambda_2 level (L, M, H); see Item 2.
+   S1 uses G8_D_S1_environments_100.rds; S2 uses G8_D_S2_environments_100.rds.
+
+   All files were generated with the current scripts in Algorithm Code, 
+   after the task-completion revision, using the parameters in Items 2-4.
+
+   M_M files are identical to the main G8_D results.
+
+   PIBT decisions do not depend on lambda_1, lambda_2, or lambda_risk.
