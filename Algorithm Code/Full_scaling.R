@@ -1591,6 +1591,9 @@ Alg_RARA <- function (graph, vertex_df, prob_df, task_df, task_global,
 #
 # To run the 8-agent setting, change the environment RDS file
 # (G16_A8_environments.rds), cluster sizes, and output filename.
+#
+# A8 was run in two parts (instances 1-25 and 26-50) due to the 
+# HPC wall-clock limit; each part starts with the same seeds.
 #---------------------------------------------------------------
 ######------             SIMULATION START              ------######
 record_metric <- data.frame("Step"         = rep(NA, 100),
