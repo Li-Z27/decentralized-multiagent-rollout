@@ -8,6 +8,8 @@ Code, simulation instances, and results for "Decentralized Multi-Agent Planning 
 All scripts use relative paths. Set the working directory to the repository root
 before running any script. Simulation scripts write result files to the working
 directory. The saved results used in the manuscript are provided in `Output/`.
+Instance files are in `Data/`; update the `readRDS()` paths in each script (e.g.,
+`readRDS("Data/G8_D_S1_environments_100.rds")`) before running.
 
 ## Folder structure
 ```
